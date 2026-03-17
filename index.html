@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Happy 69th Monthsary ❤️</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,600&family=Great+Vibes&family=Lato:wght@300;400;700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --blush: #ffe4e1;
+      --cream: #fff8f5;
+      --rose: #e8a0a0;
+      --deep-rose: #c0626e;
+      --dusty-pink: #f7c5c5;
+      --warm-white: #fffaf8;
+      --shadow: rgba(192, 98, 110, 0.18);
+      --text-dark: #5a3040;
+      --text-mid: #8a5060;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      min-height: 100vh;
+      font-family: 'Lato', sans-serif;
+      background: linear-gradient(160deg, var(--blush) 0%, var(--cream) 55%, #fff0ed 100%);
+      color: var(--text-dark);
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+      pointer-events: none; z-index: 0;
+    }
+
+    /* ── Hearts bg ── */
+    .hearts-bg { position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
+    .heart-particle {
+      position: absolute; bottom: -60px; font-size: 1rem; opacity: 0;
+      animation: floatUp linear infinite; filter: saturate(0.8);
+    }
+    @keyframes floatUp {
+      0%   { transform: translateY(0) rotate(0deg) scale(0.8); opacity: 0; }
+      10%  { opacity: 0.55; }
+      85%  { opacity: 0.3; }
+      100% { transform: translateY(-105vh) rotate(25deg) scale(1.2); opacity: 0; }
+    }
+
+    /* ── Layout ── */
+    .page {
+      position: relative; z-index: 2;
+      display: flex; flex-direction: column; align-items: center;
+      padding: 60px 24px 80px; gap: 48px;
+    }
+
+    /* ── Title ── */
+    .ribbon-wrap { text-align: center; }
+    .pre-label {
+      font-family: 'Lato', sans-serif; font-weight: 300;
+      letter-spacing: 0.35em; font-size: 0.75rem;
+      text-transform: uppercase; color: var(--rose); margin-bottom: 6px;
+    }
+    .main-title {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(3.2rem, 9vw, 6rem);
+      color: var(--deep-rose); line-height: 1.1;
+      text-shadow: 0 2px 12px rgba(192,98,110,0.2);
+    }
+    .subtitle {
+      font-family: 'Playfair Display', serif; font-style: italic;
+      font-size: clamp(0.95rem, 2.5vw, 1.15rem);
+      color: var(--text-mid); margin-top: 8px; letter-spacing: 0.04em;
+    }
+
+    /* ── Divider ── */
+    .divider {
+      display: flex; align-items: center; gap: 14px;
+      color: var(--rose); font-size: 1rem;
+    }
+    .divider::before, .divider::after {
+      content: ''; flex: 1; height: 1px;
+      background: linear-gradient(to right, transparent, var(--dusty-pink), transparent);
+      min-width: 60px;
+    }
+
+    /* ── Polaroid ── */
+    .polaroid-wrap { perspective: 900px; position: relative; }
+    .polaroid {
+      background: #fff; padding: 18px 18px 56px;
+      box-shadow: 0 8px 30px var(--shadow), 0 2px 8px rgba(0,0,0,0.07), inset 0 0 0 1px rgba(255,255,255,0.9);
+      transform: rotate(3deg);
+      transition: transform 0.4s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.4s ease;
+      cursor: pointer; max-width: 340px; width: 100%; position: relative;
+    }
+    .polaroid:hover {
+      transform: rotate(0deg) scale(1.04);
+      box-shadow: 0 20px 60px rgba(192,98,110,0.25), 0 6px 20px rgba(0,0,0,0.1);
+    }
+    .polaroid-img { width: 100%; aspect-ratio: 1/1; object-fit: cover; display: block; }
+    .polaroid-placeholder {
+      width: 100%; aspect-ratio: 1/1; display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      background: linear-gradient(145deg,#fce4ec,#ffe4e1,#fff0f3);
+      gap: 12px; border: 1.5px dashed var(--dusty-pink);
+    }
+    .polaroid-caption {
+      position: absolute; bottom: 0; left: 0; right: 0; height: 56px;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Playfair Display', serif; font-style: italic;
+      font-size: 1rem; color: var(--text-mid); letter-spacing: 0.02em;
+    }
+    .tape {
+      position: absolute; top: -14px; left: 50%;
+      transform: translateX(-50%) rotate(-2deg);
+      width: 72px; height: 28px;
+      background: rgba(255,220,210,0.65); border-radius: 2px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.08); backdrop-filter: blur(2px);
+    }
+
+    /* ── Stats ── */
+    .stats-row { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; max-width: 480px; }
+    .stat-chip {
+      background: rgba(255,255,255,0.8); border: 1px solid var(--dusty-pink);
+      border-radius: 50px; padding: 12px 24px; text-align: center;
+      box-shadow: 0 2px 12px var(--shadow); min-width: 120px;
+    }
+    .stat-num {
+      font-family: 'Playfair Display', serif; font-size: 1.7rem; font-weight: 700;
+      color: var(--deep-rose); display: block; line-height: 1;
+    }
+    .stat-label {
+      font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--rose); display: block; margin-top: 4px;
+    }
+
+    /* ── Message card ── */
+    .message-card {
+      background: rgba(255,255,255,0.72); backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,200,200,0.4); border-radius: 20px;
+      padding: 36px 40px; max-width: 540px; width: 100%;
+      text-align: center; box-shadow: 0 4px 24px var(--shadow);
+      position: relative; overflow: hidden;
+    }
+    .message-card::before {
+      content: '❝'; position: absolute; top: 10px; left: 18px;
+      font-size: 4rem; color: var(--dusty-pink);
+      font-family: 'Playfair Display', serif; line-height: 1; opacity: 0.5;
+    }
+    .message-card h2 {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(1.8rem, 5vw, 2.4rem); color: var(--deep-rose); margin-bottom: 14px;
+    }
+    .message-card p { font-size: 0.97rem; line-height: 1.85; color: var(--text-mid); font-weight: 300; }
+    .message-card p em { font-family: 'Playfair Display', serif; font-style: italic; color: var(--deep-rose); }
+
+    /* ── Secret button ── */
+    .secret-btn-wrap { display: inline-block; }
+    .secret-btn {
+      font-family: 'Playfair Display', serif; font-style: italic;
+      font-size: 1.05rem; color: var(--warm-white);
+      background: linear-gradient(135deg,#e8808e,var(--deep-rose));
+      border: none; padding: 16px 40px; border-radius: 50px; cursor: pointer;
+      letter-spacing: 0.05em; box-shadow: 0 6px 24px rgba(192,98,110,0.35);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      position: relative; overflow: hidden;
+    }
+    .secret-btn::after {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(circle at 50% 0%,rgba(255,255,255,0.25),transparent 70%);
+    }
+    .secret-btn:hover { transform: translateY(-3px) scale(1.03); box-shadow: 0 12px 32px rgba(192,98,110,0.45); }
+    .secret-btn:active { transform: scale(0.97); }
+
+    /* ── Overlay ── */
+    .overlay {
+      display: none; position: fixed; inset: 0; z-index: 9990;
+      align-items: center; justify-content: center;
+      background: rgba(90,30,45,0.45); backdrop-filter: blur(8px);
+      opacity: 0; transition: opacity 0.4s ease;
+    }
+    .overlay.show  { display: flex; }
+    .overlay.visible { opacity: 1; }
+    .overlay-card {
+      background: linear-gradient(145deg,var(--warm-white),var(--cream));
+      border-radius: 24px; padding: 48px 44px; max-width: 420px; width: 90%;
+      text-align: center; box-shadow: 0 24px 64px rgba(90,30,45,0.3);
+      transform: scale(0.85) translateY(20px);
+      transition: transform 0.4s cubic-bezier(0.34,1.56,0.64,1);
+    }
+    .overlay.visible .overlay-card { transform: scale(1) translateY(0); }
+    .overlay-emoji { font-size: 3rem; margin-bottom: 16px; display: block; }
+    .overlay-title { font-family: 'Great Vibes', cursive; font-size: 2.6rem; color: var(--deep-rose); margin-bottom: 16px; }
+    .overlay-msg { font-family: 'Playfair Display', serif; font-style: italic; font-size: 1rem; color: var(--text-mid); line-height: 1.8; }
+    .overlay-close {
+      margin-top: 28px; background: none; border: 1.5px solid var(--dusty-pink);
+      color: var(--deep-rose); font-family: 'Lato', sans-serif;
+      font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase;
+      padding: 10px 28px; border-radius: 50px; cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+    .overlay-close:hover { background: var(--dusty-pink); color: var(--warm-white); }
+
+    /* ── Footer ── */
+    .footer { font-size: 0.78rem; color: var(--rose); letter-spacing: 0.08em; text-align: center; }
+
+    /* ════════════════════════════════════════════════
+       BOUQUET BUTTON
+    ════════════════════════════════════════════════ */
+    .bouquet-btn {
+      position: relative;
+      display: flex; align-items: center; gap: 12px;
+      font-family: 'Playfair Display', serif; font-style: italic;
+      font-size: 1.08rem; color: var(--warm-white);
+      background: linear-gradient(145deg, #c86070, #a84050, #8c2838);
+      border: none; padding: 16px 38px 16px 28px;
+      border-radius: 50px; cursor: pointer; letter-spacing: 0.06em;
+      box-shadow:
+        0 6px 28px rgba(140,40,56,0.45),
+        0 0 0 0px rgba(200,96,112,0),
+        inset 0 1px 0 rgba(255,255,255,0.2);
+      transition:
+        transform 0.35s cubic-bezier(0.34,1.56,0.64,1),
+        box-shadow 0.35s ease;
+      outline: none;
+    }
+    .bouquet-btn:hover {
+      transform: scale(1.09) translateY(-3px);
+      box-shadow:
+        0 14px 40px rgba(140,40,56,0.55),
+        0 0 0 6px rgba(200,96,112,0.18),
+        inset 0 1px 0 rgba(255,255,255,0.25);
+    }
+    .bouquet-btn:active { transform: scale(0.95); }
+
+    .bouquet-btn .b-icon {
+      width: 28px; height: 28px; flex-shrink: 0;
+      transition: transform 0.5s cubic-bezier(0.34,1.56,0.64,1);
+    }
+    .bouquet-btn:hover .b-icon { transform: rotate(-8deg) scale(1.15); }
+
+    .bouquet-btn .b-text {
+      display: inline-block; white-space: nowrap;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+    .bouquet-btn .b-text.out { opacity: 0; transform: translateY(5px); }
+    .bouquet-btn .b-text.in  { animation: bTextIn 0.32s ease forwards; }
+    @keyframes bTextIn {
+      from { opacity: 0; transform: translateY(-6px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ═══════════════════════════════════════════════
+       BOUQUET CANVAS OVERLAY
+    ═══════════════════════════════════════════════ */
+    #bouquetOverlay {
+      position: fixed; inset: 0;
+      z-index: 8000; pointer-events: none;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    #bouquetSvg {
+      width: min(520px, 90vw);
+      height: min(560px, 85vh);
+      overflow: visible;
+      filter: drop-shadow(0 20px 60px rgba(140,40,56,0.35));
+      transform-origin: 50% 100%;
+      transform: scaleY(0) translateY(60px);
+      opacity: 0;
+      transition: none;
+    }
+    #bouquetSvg.rise {
+      animation: bouquetRise 0.65s cubic-bezier(0.22, 1.2, 0.36, 1) forwards;
+    }
+    @keyframes bouquetRise {
+      to { transform: scaleY(1) translateY(0); opacity: 1; }
+    }
+    #bouquetSvg.fall {
+      animation: bouquetFall 0.8s ease-in forwards;
+    }
+    @keyframes bouquetFall {
+      0%   { transform: scaleY(1) translateY(0); opacity: 1; }
+      100% { transform: scaleY(0.5) translateY(80px); opacity: 0; }
+    }
+
+    /* Individual flower animations */
+    .bq-stem {
+      stroke-dasharray: 200;
+      stroke-dashoffset: 200;
+    }
+    .bq-stem.grow { animation: stemGrow 0.6s ease-out forwards; }
+    @keyframes stemGrow { to { stroke-dashoffset: 0; } }
+
+    .bq-leaf { transform-origin: 50% 100%; transform: scale(0); opacity: 0; }
+    .bq-leaf.open { animation: leafOpen 0.45s cubic-bezier(0.34,1.5,0.64,1) forwards; }
+    @keyframes leafOpen { to { transform: scale(1); opacity: 1; } }
+
+    /* Rose petals */
+    .bq-petal { transform: scale(0) rotate(var(--ra, 0deg)); opacity: 0; }
+    .bq-petal.bloom { animation: petalBloom 0.52s cubic-bezier(0.34,1.45,0.64,1) forwards; }
+    @keyframes petalBloom { to { transform: scale(1) rotate(var(--ra, 0deg)); opacity: 1; } }
+
+    /* Lavender florets */
+    .bq-floret { transform-origin: 50% 100%; transform: scale(0); opacity: 0; }
+    .bq-floret.open { animation: floretOpen 0.4s cubic-bezier(0.34,1.6,0.64,1) forwards; }
+    @keyframes floretOpen { to { transform: scale(1); opacity: 1; } }
+
+    /* Centers */
+    .bq-center { transform-origin: center; transform: scale(0); opacity: 0; }
+    .bq-center.pop { animation: centerPop 0.38s cubic-bezier(0.34,1.8,0.64,1) forwards; }
+    @keyframes centerPop { to { transform: scale(1); opacity: 1; } }
+
+    /* Tiny sparkle stars */
+    .bq-star { transform-origin: center; transform: scale(0); opacity: 0; }
+    .bq-star.shine { animation: starShine 0.5s ease-out forwards; }
+    @keyframes starShine {
+      0%  { transform: scale(0) rotate(0deg); opacity: 0; }
+      55% { transform: scale(1.3) rotate(20deg); opacity: 1; }
+      100%{ transform: scale(1) rotate(15deg); opacity: 0.75; }
+    }
+
+    /* Ribbon wrap on bouquet */
+    .bq-ribbon { transform-origin: 50% 100%; transform: scale(0) rotate(-5deg); opacity: 0; }
+    .bq-ribbon.unfurl { animation: ribbonUnfurl 0.5s cubic-bezier(0.34,1.4,0.64,1) forwards; }
+    @keyframes ribbonUnfurl { to { transform: scale(1) rotate(0deg); opacity: 1; } }
+
+    /* ── Petal rain ── */
+    .p-rain {
+      position: fixed; pointer-events: none; z-index: 7999;
+      opacity: 0; animation: rainFall linear forwards;
+    }
+    @keyframes rainFall {
+      0%   { opacity: 0; transform: translateY(0) rotate(0deg) scale(0.5); }
+      10%  { opacity: 1; }
+      85%  { opacity: 0.7; }
+      100% { opacity: 0; transform: translateY(65vh) translateX(var(--dx)) rotate(var(--dr)) scale(1.15); }
+    }
+
+    /* ── Click ripple ── */
+    .b-ripple {
+      position: fixed; border-radius: 50%; pointer-events: none; z-index: 7998;
+      background: radial-gradient(circle, rgba(200,96,112,0.28) 0%, transparent 70%);
+      transform: scale(0); opacity: 1;
+      animation: bRipple 0.9s ease-out forwards;
+    }
+    @keyframes bRipple { to { transform: scale(1); opacity: 0; } }
+  </style>
+</head>
+<body>
+
+<div class="hearts-bg" id="heartsContainer"></div>
+
+<!-- Bouquet overlay — sits behind polaroid (z-index 8000 < polaroid z-index 2 via .page) -->
+<!-- We'll actually position it cleverly: render bouquet in the polaroid's column -->
+<div id="bouquetOverlay">
+  <svg id="bouquetSvg" viewBox="0 0 520 560" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <!-- Rose gradients -->
+      <radialGradient id="r1" cx="45%" cy="60%" r="62%">
+        <stop offset="0%" stop-color="#ffccd6"/><stop offset="50%" stop-color="#dc6070"/><stop offset="100%" stop-color="#9e2838"/>
+      </radialGradient>
+      <radialGradient id="r2" cx="50%" cy="58%" r="60%">
+        <stop offset="0%" stop-color="#ffd0da"/><stop offset="55%" stop-color="#c85060"/><stop offset="100%" stop-color="#8a2030"/>
+      </radialGradient>
+      <radialGradient id="r3" cx="50%" cy="55%" r="58%">
+        <stop offset="0%" stop-color="#ffe4ea"/><stop offset="60%" stop-color="#e87888"/><stop offset="100%" stop-color="#b04050"/>
+      </radialGradient>
+      <radialGradient id="r4" cx="48%" cy="60%" r="64%">
+        <stop offset="0%" stop-color="#ffb8c8"/><stop offset="50%" stop-color="#e86878"/><stop offset="100%" stop-color="#b03848"/>
+      </radialGradient>
+      <!-- Soft pink rose -->
+      <radialGradient id="rp" cx="50%" cy="62%" r="60%">
+        <stop offset="0%" stop-color="#fff0f4"/><stop offset="55%" stop-color="#f0a0b0"/><stop offset="100%" stop-color="#c06878"/>
+      </radialGradient>
+      <!-- Cream rose -->
+      <radialGradient id="rc" cx="50%" cy="60%" r="60%">
+        <stop offset="0%" stop-color="#fff8e8"/><stop offset="55%" stop-color="#f0d080"/><stop offset="100%" stop-color="#c09848"/>
+      </radialGradient>
+      <!-- Lavender -->
+      <radialGradient id="lv" cx="50%" cy="50%" r="55%">
+        <stop offset="0%" stop-color="#e8d8f8"/><stop offset="55%" stop-color="#9878c8"/><stop offset="100%" stop-color="#6848a0"/>
+      </radialGradient>
+      <radialGradient id="lv2" cx="50%" cy="50%" r="55%">
+        <stop offset="0%" stop-color="#f0e0ff"/><stop offset="60%" stop-color="#b090d8"/><stop offset="100%" stop-color="#7858b0"/>
+      </radialGradient>
+      <!-- Greenery -->
+      <radialGradient id="gn" cx="30%" cy="25%" r="72%">
+        <stop offset="0%" stop-color="#c8f0a0"/><stop offset="100%" stop-color="#408820"/>
+      </radialGradient>
+      <radialGradient id="gn2" cx="35%" cy="30%" r="70%">
+        <stop offset="0%" stop-color="#b0e888"/><stop offset="100%" stop-color="#306810"/>
+      </radialGradient>
+      <!-- Centers -->
+      <radialGradient id="cg" cx="50%" cy="50%" r="52%">
+        <stop offset="0%" stop-color="#fff8b0"/><stop offset="60%" stop-color="#f0b830"/><stop offset="100%" stop-color="#c07818"/>
+      </radialGradient>
+      <!-- Ribbon -->
+      <linearGradient id="rib" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#f8d8e0"/><stop offset="50%" stop-color="#e898a8"/><stop offset="100%" stop-color="#c86878"/>
+      </linearGradient>
+      <filter id="sf"><feGaussianBlur stdDeviation="0.6"/></filter>
+      <filter id="sf2"><feGaussianBlur stdDeviation="1.2"/></filter>
+    </defs>
+
+    <!-- ════════════ STEMS & LEAVES ════════════ -->
+
+    <!-- Main stem group -->
+    <path class="bq-stem" id="st0"
+      d="M260 540 C258 510 255 485 258 460 C261 440 265 420 260 400"
+      stroke="#3a7818" stroke-width="5" stroke-linecap="round" fill="none"/>
+    <path class="bq-stem" id="st1"
+      d="M260 510 C245 495 230 478 215 455 C205 440 198 420 200 400"
+      stroke="#4a8820" stroke-width="4" stroke-linecap="round" fill="none"/>
+    <path class="bq-stem" id="st2"
+      d="M260 510 C275 493 292 475 308 450 C318 436 325 415 322 395"
+      stroke="#4a8820" stroke-width="4" stroke-linecap="round" fill="none"/>
+    <path class="bq-stem" id="st3"
+      d="M258 505 C240 488 225 465 218 440 C213 425 212 410 218 395"
+      stroke="#3a7018" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+    <path class="bq-stem" id="st4"
+      d="M261 505 C280 486 300 460 310 435 C318 420 320 405 315 390"
+      stroke="#3a7018" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+    <path class="bq-stem" id="st5"
+      d="M260 500 C250 475 248 448 250 420 C252 405 255 390 255 375"
+      stroke="#4a8020" stroke-width="3" stroke-linecap="round" fill="none"/>
+    <path class="bq-stem" id="st6"
+      d="M260 498 C232 470 210 445 195 415 C188 398 185 380 190 365"
+      stroke="#3a7018" stroke-width="3" stroke-linecap="round" fill="none"/>
+    <path class="bq-stem" id="st7"
+      d="M261 497 C290 468 315 442 330 410 C338 393 340 376 335 360"
+      stroke="#3a7018" stroke-width="3" stroke-linecap="round" fill="none"/>
+
+    <!-- Leaves -->
+    <g class="bq-leaf" id="lf0" style="transform-origin:245px 460px">
+      <path d="M258 460 Q228 448 218 428 Q212 416 220 412 Q236 430 258 454Z" fill="url(#gn)" filter="url(#sf)"/>
+      <path d="M258 460 Q231 452 222 440 Q228 436 238 444Z" fill="#307010" opacity="0.3"/>
+    </g>
+    <g class="bq-leaf" id="lf1" style="transform-origin:276px 455px">
+      <path d="M262 456 Q294 442 306 420 Q312 407 302 404 Q286 424 262 450Z" fill="url(#gn)" filter="url(#sf)"/>
+      <path d="M262 456 Q292 446 300 434 Q294 430 284 438Z" fill="#307010" opacity="0.3"/>
+    </g>
+    <g class="bq-leaf" id="lf2" style="transform-origin:207px 430px">
+      <path d="M215 435 Q190 418 182 396 Q178 383 188 381 Q200 398 215 428Z" fill="url(#gn2)" filter="url(#sf)"/>
+    </g>
+    <g class="bq-leaf" id="lf3" style="transform-origin:315px 425px">
+      <path d="M308 428 Q336 410 346 386 Q350 373 340 371 Q326 390 308 422Z" fill="url(#gn2)" filter="url(#sf)"/>
+    </g>
+    <g class="bq-leaf" id="lf4" style="transform-origin:248px 395px">
+      <path d="M253 400 Q230 388 222 368 Q218 356 228 354 Q240 368 253 394Z" fill="url(#gn)" filter="url(#sf)"/>
+    </g>
+    <g class="bq-leaf" id="lf5" style="transform-origin:268px 390px">
+      <path d="M257 394 Q280 380 288 358 Q292 346 282 344 Q268 360 257 388Z" fill="url(#gn)" filter="url(#sf)"/>
+    </g>
+
+    <!-- ════════════ RIBBON WRAP ════════════ -->
+    <g class="bq-ribbon" id="rbWrap">
+      <!-- Wrap band -->
+      <ellipse cx="260" cy="490" rx="52" ry="22" fill="url(#rib)" opacity="0.88"/>
+      <ellipse cx="260" cy="490" rx="52" ry="22" fill="none" stroke="#d07888" stroke-width="1" opacity="0.5"/>
+      <!-- Left loop -->
+      <path d="M230 490 Q210 465 220 452 Q232 460 238 478Z" fill="url(#rib)" opacity="0.82"/>
+      <!-- Right loop -->
+      <path d="M290 490 Q312 465 302 452 Q290 460 284 478Z" fill="url(#rib)" opacity="0.82"/>
+      <!-- Knot highlight -->
+      <ellipse cx="260" cy="490" rx="12" ry="10" fill="#f0b8c8" opacity="0.7"/>
+      <ellipse cx="257" cy="487" rx="5" ry="3.5" fill="rgba(255,255,255,0.4)" transform="rotate(-15,257,487)"/>
+    </g>
+
+    <!-- ════════════ ROSE MACROS ════════════ -->
+    <!-- Each rose is drawn with 3 layers: outer(5), mid(5), inner(4) petals + center -->
+
+    <!-- ROSE 1 — center large, deep crimson, y≈320 -->
+    <!-- outer -->
+    <g class="bq-petal" style="--ra:0deg;   transform-origin:260px 335px"><ellipse cx="260" cy="302" rx="20" ry="36" fill="url(#r1)" opacity="0.9" filter="url(#sf)"/></g>
+    <g class="bq-petal" style="--ra:72deg;  transform-origin:260px 335px"><ellipse cx="260" cy="302" rx="20" ry="36" fill="url(#r1)" opacity="0.9" filter="url(#sf)"/></g>
+    <g class="bq-petal" style="--ra:144deg; transform-origin:260px 335px"><ellipse cx="260" cy="302" rx="20" ry="36" fill="url(#r1)" opacity="0.9" filter="url(#sf)"/></g>
+    <g class="bq-petal" style="--ra:216deg; transform-origin:260px 335px"><ellipse cx="260" cy="302" rx="20" ry="36" fill="url(#r1)" opacity="0.9" filter="url(#sf)"/></g>
+    <g class="bq-petal" style="--ra:288deg; transform-origin:260px 335px"><ellipse cx="260" cy="302" rx="20" ry="36" fill="url(#r1)" opacity="0.9" filter="url(#sf)"/></g>
+    <!-- mid -->
+    <g class="bq-petal" style="--ra:36deg;  transform-origin:260px 332px"><ellipse cx="260" cy="305" rx="16" ry="30" fill="url(#r2)" opacity="0.95"/></g>
+    <g class="bq-petal" style="--ra:108deg; transform-origin:260px 332px"><ellipse cx="260" cy="305" rx="16" ry="30" fill="url(#r2)" opacity="0.95"/></g>
+    <g class="bq-petal" style="--ra:180deg; transform-origin:260px 332px"><ellipse cx="260" cy="305" rx="16" ry="30" fill="url(#r2)" opacity="0.95"/></g>
+    <g class="bq-petal" style="--ra:252deg; transform-origin:260px 332px"><ellipse cx="260" cy="305" rx="16" ry="30" fill="url(#r2)" opacity="0.95"/></g>
+    <g class="bq-petal" style="--ra:324deg; transform-origin:260px 332px"><ellipse cx="260" cy="305" rx="16" ry="30" fill="url(#r2)" opacity="0.95"/></g>
+    <!-- inner -->
+    <g class="bq-petal" style="--ra:18deg;  transform-origin:260px 330px"><ellipse cx="260" cy="308" rx="11" ry="22" fill="url(#r3)" opacity="0.97"/></g>
+    <g class="bq-petal" style="--ra:90deg;  transform-origin:260px 330px"><ellipse cx="260" cy="308" rx="11" ry="22" fill="url(#r3)" opacity="0.97"/></g>
+    <g class="bq-petal" style="--ra:162deg; transform-origin:260px 330px"><ellipse cx="260" cy="308" rx="11" ry="22" fill="url(#r3)" opacity="0.97"/></g>
+    <g class="bq-petal" style="--ra:234deg; transform-origin:260px 330px"><ellipse cx="260" cy="308" rx="11" ry="22" fill="url(#r3)" opacity="0.97"/></g>
+    <g class="bq-center" id="c1" style="transform-origin:260px 325px">
+      <circle cx="260" cy="323" r="14" fill="url(#cg)"/>
+      <circle cx="257" cy="320" r="1.8" fill="#ffe888"/><circle cx="263" cy="320" r="1.8" fill="#ffe888"/>
+      <circle cx="260" cy="316" r="1.8" fill="#ffe888"/><circle cx="256" cy="325" r="1.5" fill="#f0c040"/>
+      <circle cx="264" cy="325" r="1.5" fill="#f0c040"/><circle cx="260" cy="328" r="1.6" fill="#f0c040"/>
+      <ellipse cx="255" cy="318" rx="5" ry="3" fill="rgba(255,255,180,0.3)" transform="rotate(-20,255,318)"/>
+    </g>
+
+    <!-- ROSE 2 — left, rose-pink, y≈280 -->
+    <g class="bq-petal" style="--ra:0deg;   transform-origin:200px 295px"><ellipse cx="200" cy="266" rx="17" ry="32" fill="url(#rp)" opacity="0.9" filter="url(#sf)"/></g>
+    <g class="bq-petal" style="--ra:72deg;  transform-origin:200px 295px"><ellipse cx="200" cy="266" rx="17" ry="32" fill="url(#rp)" opacity="0.9" filter="url(#sf)"/></g>
+    <g class="bq-petal" style="--ra:144deg; transform-origin:200px 295px"><ellipse cx="200" cy="266" rx="17" ry="32" fill="url(#rp)" opacity="0.9" filter="url(#sf)"/></g>
+    <g class="bq-petal" style="--ra:216deg; transform-origin:200px 295px"><ellipse cx="200" cy="266" rx="17" ry="32" fill="url(#rp)" opacity="0.9" filter="url(#sf)"/></g>
+    <g class="bq-petal" style="--ra:288deg; transform-origin:200px 295px"><ellipse cx="200" cy="266" rx="17" ry="32" fill="url(#rp)" opacity="0.9" filter="url(#sf)"/></g>
+    <g class="bq-petal" style="--ra:36deg;  transform-origin:200px 292px"><ellipse cx="200" cy="269" rx="13" ry="26" fill="url(#r3)" opacity="0.95"/></g>
+    <g class="bq-petal" style="--ra:108deg; transform-origin:200px 292px"><ellipse cx="200" cy="269" rx="13" ry="26" fill="url(#r3)" opacity="0.95"/></g>
+    <g class="bq-petal" style="--ra:180deg; transform-origin:200px 292px"><ellipse cx="200" cy="269" rx="13" ry="26" fill="url(#r3)" opacity="0.95"/></g>
+    <g class="bq-petal" style="--ra:252deg; transform-origin:200px 292px"><ellipse cx="200" cy="269" rx="13" ry="26" fill="url(#r3)" opacity="0.95"/></g>
+    <g class="bq-petal" style="--ra:324deg; transform-origin:200px 292px"><ellipse cx="200" cy="269" rx="13" ry="26" fill="url(#r3)" opacity="0.95"/></g>
+    <g class="bq-petal" style="--ra:18deg;  transform-origin:200px 290px"><ellipse cx="200" cy="272" rx="9" ry="18" fill="url(#rp)" opacity="0.97"/></g>
+    <g class="bq-petal" style="--ra:90deg;  transform-origin:200px 290px"><ellipse cx="200" cy="272" rx="9" ry="18" fill="url(#rp)" opacity="0.97"/></g>
+    <g class="bq-petal" style="--ra:162deg; transform-origin:200px 290px"><ellipse cx="200" cy="272" rx="9" ry="18" fill="url(#rp)" opacity="0.97"/></g>
+    <g class="bq-petal" style="--ra:234deg; transform-origin:200px 290px"><ellipse cx="200" cy="272" rx="9" ry="18" fill="url(#rp)" opacity="0.97"/></g>
+    <g class="bq-center" id="c2" style="transform-origin:200px 286px">
+      <circle cx="200" cy="284" r="11" fill="url(#cg)"/>
+      <circle cx="197" cy="281" r="1.5" fill="#ffe888"/><circle cx="203" cy="281" r="1.5" fill="#ffe888"/>
+      <circle cx="200" cy="278" r="1.5" fill="#ffe888"/>
+    </g>
+
+    <!-- ROSE 3 — right, warm crimson, y≈275 -->
+    <g class="bq-petal" style="--ra:0deg;   transform-origin:322px 290px"><ellipse cx="322" cy="261" rx="17" ry="32" fill="url(#r4)" opacity="0.9" filter="url(#sf)"/></g>
+    <g class="bq-petal" style="--ra:72deg;  transform-origin:322px 290px"><ellipse cx="322" cy="261" rx="17" ry="32" fill="url(#r4)" opacity="0.9" filter="url(#sf)"/></g>
+    <g class="bq-petal" style="--ra:144deg; transform-origin:322px 290px"><ellipse cx="322" cy="261" rx="17" ry="32" fill="url(#r4)" opacity="0.9" filter="url(#sf)"/></g>
+    <g class="bq-petal" style="--ra:216deg; transform-origin:322px 290px"><ellipse cx="322" cy="261" rx="17" ry="32" fill="url(#r4)" opacity="0.9" filter="url(#sf)"/></g>
+    <g class="bq-petal" style="--ra:288deg; transform-origin:322px 290px"><ellipse cx="322" cy="261" rx="17" ry="32" fill="url(#r4)" opacity="0.9" filter="url(#sf)"/></g>
+    <g class="bq-petal" style="--ra:36deg;  transform-origin:322px 287px"><ellipse cx="322" cy="264" rx="13" ry="26" fill="url(#r1)" opacity="0.95"/></g>
+    <g class="bq-petal" style="--ra:108deg; transform-origin:322px 287px"><ellipse cx="322" cy="264" rx="13" ry="26" fill="url(#r1)" opacity="0.95"/></g>
+    <g class="bq-petal" style="--ra:180deg; transform-origin:322px 287px"><ellipse cx="322" cy="264" rx="13" ry="26" fill="url(#r1)" opacity="0.95"/></g>
+    <g class="bq-petal" style="--ra:252deg; transform-origin:322px 287px"><ellipse cx="322" cy="264" rx="13" ry="26" fill="url(#r1)" opacity="0.95"/></g>
+    <g class="bq-petal" style="--ra:324deg; transform-origin:322px 287px"><ellipse cx="322" cy="264" rx="13" ry="26" fill="url(#r1)" opacity="0.95"/></g>
+    <g class="bq-petal" style="--ra:18deg;  transform-origin:322px 285px"><ellipse cx="322" cy="267" rx="9" ry="18" fill="url(#r2)" opacity="0.97"/></g>
+    <g class="bq-petal" style="--ra:90deg;  transform-origin:322px 285px"><ellipse cx="322" cy="267" rx="9" ry="18" fill="url(#r2)" opacity="0.97"/></g>
+    <g class="bq-petal" style="--ra:162deg; transform-origin:322px 285px"><ellipse cx="322" cy="267" rx="9" ry="18" fill="url(#r2)" opacity="0.97"/></g>
+    <g class="bq-petal" style="--ra:234deg; transform-origin:322px 285px"><ellipse cx="322" cy="267" rx="9" ry="18" fill="url(#r2)" opacity="0.97"/></g>
+    <g class="bq-center" id="c3" style="transform-origin:322px 281px">
+      <circle cx="322" cy="279" r="11" fill="url(#cg)"/>
+      <circle cx="319" cy="276" r="1.5" fill="#ffe888"/><circle cx="325" cy="276" r="1.5" fill="#ffe888"/>
+      <circle cx="322" cy="273" r="1.5" fill="#ffe888"/>
+    </g>
+
+    <!-- ROSE 4 — far left, cream/peach, y≈255 -->
+    <g class="bq-petal" style="--ra:0deg;   transform-origin:155px 272px"><ellipse cx="155" cy="246" rx="15" ry="28" fill="url(#rc)" opacity="0.88" filter="url(#sf)"/></g>
+    <g class="bq-petal" style="--ra:72deg;  transform-origin:155px 272px"><ellipse cx="155" cy="246" rx="15" ry="28" fill="url(#rc)" opacity="0.88" filter="url(#sf)"/></g>
+    <g class="bq-petal" style="--ra:144deg; transform-origin:155px 272px"><ellipse cx="155" cy="246" rx="15" ry="28" fill="url(#rc)" opacity="0.88" filter="url(#sf)"/></g>
+    <g class="bq-petal" style="--ra:216deg; transform-origin:155px 272px"><ellipse cx="155" cy="246" rx="15" ry="28" fill="url(#rc)" opacity="0.88" filter="url(#sf)"/></g>
+    <g class="bq-petal" style="--ra:288deg; transform-origin:155px 272px"><ellipse cx="155" cy="246" rx="15" ry="28" fill="url(#rc)" opacity="0.88" filter="url(#sf)"/></g>
+    <g class="bq-petal" style="--ra:36deg;  transform-origin:155px 270px"><ellipse cx="155" cy="249" rx="11" ry="22" fill="url(#rp)" opacity="0.93"/></g>
+    <g class="bq-petal" style="--ra:108deg; transform-origin:155px 270px"><ellipse cx="155" cy="249" rx="11" ry="22" fill="url(#rp)" opacity="0.93"/></g>
+    <g class="bq-petal" style="--ra:180deg; transform-origin:155px 270px"><ellipse cx="155" cy="249" rx="11" ry="22" fill="url(#rp)" opacity="0.93"/></g>
+    <g class="bq-petal" style="--ra:252deg; transform-origin:155px 270px"><ellipse cx="155" cy="249" rx="11" ry="22" fill="url(#rp)" opacity="0.93"/></g>
+    <g class="bq-petal" style="--ra:324deg; transform-origin:155px 270px"><ellipse cx="155" cy="249" rx="11" ry="22" fill="url(#rp)" opacity="0.93"/></g>
+    <g class="bq-center" id="c4" style="transform-origin:155px 266px">
+      <circle cx="155" cy="264" r="10" fill="url(#cg)"/>
+    </g>
+
+    <!-- ROSE 5 — far right, deeper red, y≈252 -->
+    <g class="bq-petal" style="--ra:0deg;   transform-origin:368px 268px"><ellipse cx="368" cy="242" rx="15" ry="28" fill="url(#r4)" opacity="0.88" filter="url(#sf)"/></g>
+    <g class="bq-petal" style="--ra:72deg;  transform-origin:368px 268px"><ellipse cx="368" cy="242" rx="15" ry="28" fill="url(#r4)" opacity="0.88" filter="url(#sf)"/></g>
+    <g class="bq-petal" style="--ra:144deg; transform-origin:368px 268px"><ellipse cx="368" cy="242" rx="15" ry="28" fill="url(#r4)" opacity="0.88" filter="url(#sf)"/></g>
+    <g class="bq-petal" style="--ra:216deg; transform-origin:368px 268px"><ellipse cx="368" cy="242" rx="15" ry="28" fill="url(#r4)" opacity="0.88" filter="url(#sf)"/></g>
+    <g class="bq-petal" style="--ra:288deg; transform-origin:368px 268px"><ellipse cx="368" cy="242" rx="15" ry="28" fill="url(#r4)" opacity="0.88" filter="url(#sf)"/></g>
+    <g class="bq-petal" style="--ra:36deg;  transform-origin:368px 266px"><ellipse cx="368" cy="245" rx="11" ry="22" fill="url(#r1)" opacity="0.93"/></g>
+    <g class="bq-petal" style="--ra:108deg; transform-origin:368px 266px"><ellipse cx="368" cy="245" rx="11" ry="22" fill="url(#r1)" opacity="0.93"/></g>
+    <g class="bq-petal" style="--ra:180deg; transform-origin:368px 266px"><ellipse cx="368" cy="245" rx="11" ry="22" fill="url(#r1)" opacity="0.93"/></g>
+    <g class="bq-petal" style="--ra:252deg; transform-origin:368px 266px"><ellipse cx="368" cy="245" rx="11" ry="22" fill="url(#r1)" opacity="0.93"/></g>
+    <g class="bq-petal" style="--ra:324deg; transform-origin:368px 266px"><ellipse cx="368" cy="245" rx="11" ry="22" fill="url(#r1)" opacity="0.93"/></g>
+    <g class="bq-center" id="c5" style="transform-origin:368px 262px">
+      <circle cx="368" cy="260" r="10" fill="url(#cg)"/>
+    </g>
+
+    <!-- ════════════ LAVENDER SPRIGS ════════════ -->
+    <!-- Each lavender: a spike of small ellipse florets up a thin stem -->
+
+    <!-- Lav 1 — left cluster -->
+    <path class="bq-stem" id="stL1"
+      d="M175 470 C172 450 170 430 172 410 C174 395 176 380 174 360"
+      stroke="#7858a0" stroke-width="2" stroke-linecap="round" fill="none"/>
+    <!-- florets on stem -->
+    <g class="bq-floret" id="fl1a" style="transform-origin:174px 360px">
+      <ellipse cx="168" cy="355" rx="7" ry="10" fill="url(#lv)" filter="url(#sf)"/>
+      <ellipse cx="180" cy="358" rx="7" ry="10" fill="url(#lv2)" filter="url(#sf)"/>
+      <ellipse cx="174" cy="350" rx="6" ry="9" fill="url(#lv)" filter="url(#sf)"/>
+      <ellipse cx="174" cy="342" rx="5" ry="8" fill="url(#lv2)" opacity="0.9"/>
+      <ellipse cx="174" cy="334" rx="4" ry="6" fill="url(#lv)" opacity="0.8"/>
+      <ellipse cx="174" cy="327" rx="3" ry="5" fill="url(#lv2)" opacity="0.7"/>
+    </g>
+
+    <!-- Lav 2 — left of center -->
+    <path class="bq-stem" id="stL2"
+      d="M230 468 C228 448 228 428 230 408 C232 393 234 378 232 358"
+      stroke="#7858a0" stroke-width="2" stroke-linecap="round" fill="none"/>
+    <g class="bq-floret" id="fl2a" style="transform-origin:232px 358px">
+      <ellipse cx="226" cy="353" rx="7" ry="10" fill="url(#lv2)" filter="url(#sf)"/>
+      <ellipse cx="238" cy="356" rx="7" ry="10" fill="url(#lv)" filter="url(#sf)"/>
+      <ellipse cx="232" cy="348" rx="6" ry="9" fill="url(#lv2)" filter="url(#sf)"/>
+      <ellipse cx="232" cy="340" rx="5" ry="8" fill="url(#lv)" opacity="0.9"/>
+      <ellipse cx="232" cy="333" rx="4" ry="6" fill="url(#lv2)" opacity="0.8"/>
+      <ellipse cx="232" cy="326" rx="3" ry="5" fill="url(#lv)" opacity="0.65"/>
+    </g>
+
+    <!-- Lav 3 — right of center -->
+    <path class="bq-stem" id="stL3"
+      d="M292 466 C294 446 295 426 293 406 C292 391 290 376 292 356"
+      stroke="#7858a0" stroke-width="2" stroke-linecap="round" fill="none"/>
+    <g class="bq-floret" id="fl3a" style="transform-origin:292px 356px">
+      <ellipse cx="286" cy="351" rx="7" ry="10" fill="url(#lv)" filter="url(#sf)"/>
+      <ellipse cx="298" cy="354" rx="7" ry="10" fill="url(#lv2)" filter="url(#sf)"/>
+      <ellipse cx="292" cy="346" rx="6" ry="9" fill="url(#lv)" filter="url(#sf)"/>
+      <ellipse cx="292" cy="338" rx="5" ry="8" fill="url(#lv2)" opacity="0.9"/>
+      <ellipse cx="292" cy="331" rx="4" ry="6" fill="url(#lv)" opacity="0.8"/>
+      <ellipse cx="292" cy="324" rx="3" ry="5" fill="url(#lv2)" opacity="0.65"/>
+    </g>
+
+    <!-- Lav 4 — far right -->
+    <path class="bq-stem" id="stL4"
+      d="M348 468 C350 448 352 428 350 408 C348 393 346 378 348 360"
+      stroke="#7858a0" stroke-width="2" stroke-linecap="round" fill="none"/>
+    <g class="bq-floret" id="fl4a" style="transform-origin:348px 360px">
+      <ellipse cx="342" cy="355" rx="7" ry="10" fill="url(#lv2)" filter="url(#sf)"/>
+      <ellipse cx="354" cy="358" rx="7" ry="10" fill="url(#lv)" filter="url(#sf)"/>
+      <ellipse cx="348" cy="350" rx="6" ry="9" fill="url(#lv2)" filter="url(#sf)"/>
+      <ellipse cx="348" cy="342" rx="5" ry="8" fill="url(#lv)" opacity="0.9"/>
+      <ellipse cx="348" cy="335" rx="4" ry="6" fill="url(#lv2)" opacity="0.8"/>
+      <ellipse cx="348" cy="328" rx="3" ry="5" fill="url(#lv)" opacity="0.65"/>
+    </g>
+
+    <!-- Baby's breath filler dots -->
+    <g class="bq-floret" id="bb1" style="transform-origin:135px 300px">
+      <circle cx="130" cy="295" r="4" fill="white" opacity="0.85"/>
+      <circle cx="140" cy="288" r="3.5" fill="white" opacity="0.8"/>
+      <circle cx="126" cy="282" r="3" fill="white" opacity="0.75"/>
+      <circle cx="136" cy="276" r="4" fill="white" opacity="0.8"/>
+      <circle cx="145" cy="270" r="3" fill="white" opacity="0.7"/>
+    </g>
+    <g class="bq-floret" id="bb2" style="transform-origin:390px 295px">
+      <circle cx="385" cy="290" r="4" fill="white" opacity="0.85"/>
+      <circle cx="395" cy="283" r="3.5" fill="white" opacity="0.8"/>
+      <circle cx="382" cy="277" r="3" fill="white" opacity="0.75"/>
+      <circle cx="392" cy="271" r="4" fill="white" opacity="0.8"/>
+      <circle cx="400" cy="265" r="3" fill="white" opacity="0.7"/>
+    </g>
+
+    <!-- ════════════ SPARKLE STARS ════════════ -->
+    <g class="bq-star" id="sk1" style="transform-origin:162px 248px">
+      <path d="M162 242 L163.5 248 L162 254 L160.5 248Z" fill="#ffe8a0"/><path d="M156 248 L162 249.5 L168 248 L162 246.5Z" fill="#ffe8a0"/>
+    </g>
+    <g class="bq-star" id="sk2" style="transform-origin:376px 242px">
+      <path d="M376 236 L377.5 242 L376 248 L374.5 242Z" fill="#f0d0f8"/><path d="M370 242 L376 243.5 L382 242 L376 240.5Z" fill="#f0d0f8"/>
+    </g>
+    <g class="bq-star" id="sk3" style="transform-origin:260px 272px">
+      <path d="M260 266 L261.5 272 L260 278 L258.5 272Z" fill="#ffd8e0"/><path d="M254 272 L260 273.5 L266 272 L260 270.5Z" fill="#ffd8e0"/>
+    </g>
+    <g class="bq-star" id="sk4" style="transform-origin:185px 218px">
+      <path d="M185 213 L186 218 L185 223 L184 218Z" fill="#e8d8ff"/><path d="M180 218 L185 219 L190 218 L185 217Z" fill="#e8d8ff"/>
+    </g>
+    <g class="bq-star" id="sk5" style="transform-origin:338px 220px">
+      <path d="M338 215 L339 220 L338 225 L337 220Z" fill="#ffe0c0"/><path d="M333 220 L338 221 L343 220 L338 219Z" fill="#ffe0c0"/>
+    </g>
+  </svg>
+</div>
+
+<!-- Overlay secret -->
+<div class="overlay" id="overlay">
+  <div class="overlay-card">
+    <span class="overlay-emoji">💌</span>
+    <div class="overlay-title">Our Secret</div>
+    <p class="overlay-msg">
+      Tandaan mo, na Mahal na mahal kita palagi, ikaw lang hanggang sa pagtanda at habang buhay.<br><br>
+      Pangako Mamahalin kita at wala ng iba❤️<br>
+      <em>Thank you for choosing me, again and again.</em>
+    </p>
+    <button class="overlay-close" onclick="closeOverlay()">Close with love ♡</button>
+  </div>
+</div>
+
+<!-- ══ PAGE ══ -->
+<div class="page">
+
+  <div class="ribbon-wrap">
+    <p class="pre-label">✦ With all my love ✦</p>
+    <h1 class="main-title">Happy 69th<br>Monthsary</h1>
+    <p class="subtitle">69 months of laughter, warmth & everything in between</p>
+  </div>
+
+  <div class="divider">🌸 &nbsp; ♡ &nbsp; 🌸</div>
+
+  <div class="polaroid-wrap" id="polaroidWrap">
+    <div class="polaroid" id="polaroid">
+      <div class="tape"></div>
+      <div class="polaroid-placeholder">
+        <img src="GOPR8887.JPG" class="polaroid-img" alt="us" />
+      </div>
+      <div class="polaroid-caption">us, forever ♡</div>
+    </div>
+  </div>
+
+  <div class="stats-row">
+    <div class="stat-chip"><span class="stat-num">69</span><span class="stat-label">Months Together</span></div>
+    <div class="stat-chip"><span class="stat-num" id="daysCount">—</span><span class="stat-label">Days of Love</span></div>
+    <div class="stat-chip"><span class="stat-num">∞</span><span class="stat-label">Reasons I Love You</span></div>
+  </div>
+
+  <div class="divider">✦</div>
+
+  <div class="message-card">
+    <h2>To My Mahal</h2>
+    <p>
+      Hi Mahal ko Happy 69th Monthsary!<br><br>
+      gusto ko lang sabihin sayo na masaya ako sayo!
+      Lagi kitang namimiss at lagi kitang hinahanap sa tabi ko.
+      Sobrang na aappreciate ko yung pag titiis mo sa ugali ko at sakin
+      unti unti makakabawi ako sayo sa mga bagay na hindi ko magawa ngayon, salamat dahil nauunawaan
+      mo lahat ng sitwasyon ko hinding hindi ko makakalimutan lahat ng ginawa mo sakin 
+      lahat ng gusto kong gawin sayo at satin, pangako ko sayo na gagawin ko lahat ng gusto mong gawin natin, mahal na mahal kita at  hanggang pagtanda natin at hanggang sa huling hininga ko, mahal na mahal kita!<br><br>
+      I love you so much, mahal ko! Salamat sa lahat ng pagmamahal at pag intindi mo sakin, ikaw ang dahilan kung bakit masaya ako araw araw, ikaw ang dahilan kung bakit masaya ako sa buhay ko, ikaw ang dahilan kung bakit masaya ako sa mga bagay bagay, mahal na mahal kita.
+    </p>
+  </div>
+
+  <div class="secret-btn-wrap">
+    <button class="secret-btn" onclick="openOverlay()">🔒 Our Secret</button>
+  </div>
+
+  <!-- ══ BOUQUET BUTTON ══ -->
+  <button class="bouquet-btn" id="bouquetBtn" onclick="triggerBouquet(event)">
+    <!-- Wrapping ribbon icon -->
+    <svg class="b-icon" id="bIcon" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Wrapped box base -->
+      <rect x="6" y="14" width="16" height="10" rx="2" fill="rgba(255,200,210,0.85)" stroke="rgba(255,255,255,0.5)" stroke-width="0.8"/>
+      <!-- Ribbon vertical -->
+      <rect x="12.5" y="14" width="3" height="10" rx="1" fill="rgba(255,255,255,0.65)"/>
+      <!-- Ribbon horizontal -->
+      <rect x="6" y="17.5" width="16" height="3" rx="1" fill="rgba(255,255,255,0.65)"/>
+      <!-- Bow left loop -->
+      <path d="M14 14 Q8 8 9 5 Q12 4 14 9Z" fill="rgba(255,180,195,0.9)"/>
+      <!-- Bow right loop -->
+      <path d="M14 14 Q20 8 19 5 Q16 4 14 9Z" fill="rgba(255,160,180,0.9)"/>
+      <!-- Bow knot -->
+      <circle cx="14" cy="13" r="2.5" fill="rgba(255,220,228,0.95)"/>
+      <circle cx="14" cy="13" r="1.2" fill="rgba(255,255,255,0.6)"/>
+      <!-- Ribbon tails -->
+      <path d="M14 14 Q11 17 9 21" stroke="rgba(255,200,210,0.8)" stroke-width="1.2" stroke-linecap="round" fill="none"/>
+      <path d="M14 14 Q17 17 19 21" stroke="rgba(255,200,210,0.8)" stroke-width="1.2" stroke-linecap="round" fill="none"/>
+    </svg>
+    <span class="b-text" id="bText">Unwrap a Gift</span>
+  </button>
+
+  <div class="footer">made with ♡ just for you &nbsp;·&nbsp; always & forever</div>
+
+</div>
+
+<script>
+/* ── Hearts ── */
+const hc = document.getElementById('heartsContainer');
+const sym = ['♡','❤','💕','🌸','✿','💗','♥','❣'];
+for (let i = 0; i < 28; i++) {
+  const e = document.createElement('span');
+  e.className = 'heart-particle';
+  e.textContent = sym[Math.floor(Math.random() * sym.length)];
+  const s = 0.7 + Math.random() * 1.1;
+  e.style.cssText = `left:${Math.random()*100}%;font-size:${s}rem;animation-duration:${9+Math.random()*14}s;animation-delay:${Math.random()*12}s;opacity:0;color:hsl(${340+Math.random()*30},${60+Math.random()*25}%,${70+Math.random()*15}%)`;
+  hc.appendChild(e);
+}
+
+/* ── Days ── */
+document.getElementById('daysCount').textContent = Math.round(69 * 30.4375).toLocaleString();
+
+/* ── Overlay ── */
+const ov = document.getElementById('overlay');
+function openOverlay() {
+  ov.classList.add('show');
+  requestAnimationFrame(() => requestAnimationFrame(() => ov.classList.add('visible')));
+}
+function closeOverlay() {
+  ov.classList.remove('visible');
+  ov.addEventListener('transitionend', () => ov.classList.remove('show'), { once: true });
+}
+ov.addEventListener('click', e => { if (e.target === ov) closeOverlay(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeOverlay(); });
+
+/* ── Polaroid ── */
+const pol = document.getElementById('polaroid');
+pol.addEventListener('mousemove', e => {
+  const r = pol.getBoundingClientRect();
+  const dx = (e.clientX - r.left - r.width/2) / (r.width/2);
+  const dy = (e.clientY - r.top - r.height/2) / (r.height/2);
+  pol.style.transform = `rotate(0deg) scale(1.04) rotateY(${dx*5}deg) rotateX(${-dy*5}deg)`;
+});
+pol.addEventListener('mouseleave', () => { pol.style.transform = ''; });
+
+/* ════════════════════════════════════
+   BOUQUET ANIMATION
+════════════════════════════════════ */
+let blooming = false;
+
+function triggerBouquet(event) {
+  if (blooming) return;
+  blooming = true;
+
+  const btn   = document.getElementById('bouquetBtn');
+  const bText = document.getElementById('bText');
+  const bIcon = document.getElementById('bIcon');
+
+  /* Button text swap */
+  bText.classList.add('out');
+  setTimeout(() => {
+    bText.textContent = 'Happy 69th Monthsary';
+    bText.classList.remove('out');
+    bText.classList.add('in');
+    setTimeout(() => bText.classList.remove('in'), 380);
+  }, 240);
+
+  /* Swap ribbon icon → open bouquet icon */
+  setTimeout(() => {
+    bIcon.innerHTML = `
+      <circle cx="14" cy="14" r="12" fill="rgba(255,255,255,0.1)"/>
+      <path d="M14 22 C12 20 8 18 7 15 C9 13 12 14 14 17 C16 14 19 13 21 15 C20 18 16 20 14 22Z" fill="rgba(200,80,100,0.85)"/>
+      <path d="M14 16 C12 13 9 10 9 7 C11 6 13 8 14 11 C15 8 17 6 19 7 C19 10 16 13 14 16Z" fill="rgba(220,100,120,0.85)"/>
+      <circle cx="14" cy="14" r="2.8" fill="rgba(255,220,80,0.9)"/>
+    `;
+  }, 180);
+
+  /* Ripple from button */
+  const br = btn.getBoundingClientRect();
+  const bx = br.left + br.width / 2;
+  const by = br.top  + br.height / 2;
+  spawnRipple(bx, by, 340);
+
+  /* Position bouquet behind polaroid */
+  positionBouquet();
+
+  /* Animate */
+  const svg = document.getElementById('bouquetSvg');
+
+  /* Full reset */
+  resetBouquet(svg);
+
+  requestAnimationFrame(() => {
+    /* 1 — SVG rises */
+    svg.classList.add('rise');
+
+    /* 2 — Main stems draw */
+    const stemIds = ['st0','st1','st2','st3','st4','st5','st6','st7'];
+    stemIds.forEach((id, i) => t(80 + i*35, () => {
+      const el = svg.querySelector('#'+id);
+      if (el) el.classList.add('grow');
+    }));
+
+    /* 3 — Lavender stems */
+    ['stL1','stL2','stL3','stL4'].forEach((id, i) => t(160 + i*50, () => {
+      const el = svg.querySelector('#'+id);
+      if (el) el.classList.add('grow');
+    }));
+
+    /* 4 — Leaves */
+    ['lf0','lf1','lf2','lf3','lf4','lf5'].forEach((id, i) => t(380 + i*55, () => {
+      const el = svg.querySelector('#'+id);
+      if (el) { el.classList.add('open'); el.style.opacity = ''; }
+    }));
+
+    /* 5 — Outer petals (all .bq-petal at once, staggered) */
+    const petals = Array.from(svg.querySelectorAll('.bq-petal'));
+    petals.forEach((p, i) => t(500 + i * 38, () => p.classList.add('bloom')));
+
+    /* 6 — Centers */
+    ['c1','c2','c3','c4','c5'].forEach((id, i) => t(900 + i*60, () => {
+      const el = svg.querySelector('#'+id);
+      if (el) el.classList.add('pop');
+    }));
+
+    /* 7 — Lavender florets */
+    ['fl1a','fl2a','fl3a','fl4a'].forEach((id, i) => t(820 + i*70, () => {
+      const el = svg.querySelector('#'+id);
+      if (el) el.classList.add('open');
+    }));
+
+    /* 8 — Baby's breath */
+    t(960,  () => { const e = svg.querySelector('#bb1'); if(e) e.classList.add('open'); });
+    t(1020, () => { const e = svg.querySelector('#bb2'); if(e) e.classList.add('open'); });
+
+    /* 9 — Ribbon */
+    t(1100, () => {
+      const e = svg.querySelector('#rbWrap');
+      if (e) e.classList.add('unfurl');
+    });
+
+    /* 10 — Stars */
+    ['sk1','sk2','sk3','sk4','sk5'].forEach((id, i) => t(1150 + i*80, () => {
+      const el = svg.querySelector('#'+id);
+      if (el) el.classList.add('shine');
+    }));
+
+    /* 11 — Petal rain (origin = center of screen) */
+    t(700, () => petalRain(window.innerWidth/2, window.innerHeight * 0.42, 52));
+
+    /* 12 — Fade bouquet out after 5.5s */
+    t(5500, () => {
+      svg.classList.remove('rise');
+      svg.classList.add('fall');
+      t(850, () => {
+        document.getElementById('bouquetOverlay').style.display = '';
+        svg.classList.remove('fall');
+        blooming = false;
+      });
+    });
+  });
+}
+
+function positionBouquet() {
+  /* The overlay is fixed + flex centered, which overlaps the polaroid naturally.
+     We just ensure it's visible */
+  const overlay = document.getElementById('bouquetOverlay');
+  overlay.style.display = 'flex';
+}
+
+function resetBouquet(svg) {
+  svg.className.baseVal = 'rose-svg'; /* strip enter/fall */
+  svg.querySelectorAll('.bq-stem').forEach(e => {
+    e.className.baseVal = 'bq-stem';
+  });
+  svg.querySelectorAll('.bq-leaf').forEach(e => {
+    e.className.baseVal = 'bq-leaf'; e.style.opacity = '0';
+  });
+  svg.querySelectorAll('.bq-petal').forEach(e => { e.className.baseVal = 'bq-petal'; });
+  svg.querySelectorAll('.bq-floret').forEach(e => { e.className.baseVal = 'bq-floret'; });
+  svg.querySelectorAll('.bq-center').forEach(e => { e.className.baseVal = 'bq-center'; });
+  svg.querySelectorAll('.bq-star').forEach(e => { e.className.baseVal = 'bq-star'; });
+  svg.querySelectorAll('.bq-ribbon').forEach(e => { e.className.baseVal = 'bq-ribbon'; });
+  /* reset transform */
+  svg.style.transform = 'scaleY(0) translateY(60px)';
+  svg.style.opacity = '0';
+}
+
+function t(ms, fn) { setTimeout(fn, ms); }
+
+function spawnRipple(x, y, size) {
+  const el = document.createElement('div');
+  el.className = 'b-ripple';
+  el.style.cssText = `left:${x-size/2}px;top:${y-size/2}px;width:${size}px;height:${size}px;`;
+  document.body.appendChild(el);
+  el.addEventListener('animationend', () => el.remove());
+}
+
+function petalRain(ox, oy, count) {
+  const picks = ['🌸','🌺','🌹','🏵','💮','🌷','✿','❀','💐','🪷'];
+  const lavPicks = ['💜','🔮'];
+  const all = [...picks, ...lavPicks];
+  for (let i = 0; i < count; i++) {
+    setTimeout(() => {
+      const el = document.createElement('div');
+      el.className = 'p-rain';
+      const spread = (Math.random() - 0.5) * 520;
+      const dx   = ((Math.random()-0.5)*160)+'px';
+      const dr   = (Math.random()*720-360)+'deg';
+      const size = 0.55 + Math.random() * 1.0;
+      const dur  = 1.8 + Math.random() * 2.2;
+      el.textContent = all[Math.floor(Math.random() * all.length)];
+      el.style.cssText = `
+        left:${ox+spread}px; top:${oy}px;
+        font-size:${size}rem; --dx:${dx}; --dr:${dr};
+        animation-duration:${dur}s; animation-delay:${Math.random()*0.7}s;
+      `;
+      document.body.appendChild(el);
+      el.addEventListener('animationend', () => el.remove());
+    }, i * 42);
+  }
+}
+</script>
+</body>
+</html>
